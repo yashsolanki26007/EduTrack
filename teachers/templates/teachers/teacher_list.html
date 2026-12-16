@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Management | EduTrack</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 12px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #1e293b;
+            color: white;
+            min-width: 250px;
+        }
+
+        button, .add-btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .table-box {
+            overflow-x: auto;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #38bdf8;
+        }
+
+        .edit {
+            color: #38bdf8;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .delete {
+            color: #fb7185;
+            text-decoration: none;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Teacher Management</h1>
+    <p class="subtitle">Manage and monitor all teachers in EduTrack.</p>
+
+    <div class="topbar">
+
+        <form method="GET">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search teacher..."
+                value="{{ request.GET.search }}"
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        <a href="{% url 'add_teacher' %}" class="add-btn">
+            + Add Teacher
+        </a>
+
+    </div>
+
+    <div class="table-box">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Teacher ID</th>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for teacher in teachers %}
+                <tr>
+                    <td>{{ teacher.teacher_id }}</td>
+
+                    <td>
+                        {{ teacher.first_name }} {{ teacher.last_name }}
+                    </td>
+
+                    <td>{{ teacher.subject }}</td>
+                    <td>{{ teacher.email }}</td>
+                    <td>{{ teacher.phone }}</td>
+                    <td>{{ teacher.status }}</td>
+
+                    <td>
+                        <a class="edit"
+                           href="{% url 'edit_teacher' teacher.id %}">
+                           Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'delete_teacher' teacher.id %}"
+                              style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit"
+                                    style="background:none;color:#fb7185;padding:0;">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty">
+                        No teachers found. Add your first teacher!
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+</body>
+</html>

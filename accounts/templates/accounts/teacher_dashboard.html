@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>EduTrack | Teacher Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body{margin:0;background:#0b1120;color:white;font-family:Arial;padding:30px}
+        h1{color:#38bdf8}
+        .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:35px}
+        .card{background:#111827;padding:25px;border-radius:14px;border:1px solid #263247}
+        a{color:#38bdf8;text-decoration:none}
+        .logout{background:#dc2626;padding:12px 20px;color:white;border-radius:8px}
+        p{color:#94a3b8}
+    </style>
+</head>
+<body>
+    <a class="logout" href="/accounts/logout/">Logout</a>
+    <h1>Teacher Dashboard</h1>
+    <p>Welcome, {{ request.user.username }}!</p>
+
+    <div class="cards">
+        <div class="card"><h2>Students</h2><p>View student records</p><a href="/students/">Open Students →</a></div>
+        <div class="card"><h2>Attendance</h2><p>Manage student attendance</p><a href="/attendance/">Open Attendance →</a></div>
+        <div class="card"><h2>Examinations</h2><p>View examinations and results</p><a href="/examinations/">Open Examinations →</a></div>
+        <div class="card"><h2>Notifications</h2><p>View notifications</p><a href="/notifications/">Open Notifications →</a></div>
+    </div>
+</body>
+</html>

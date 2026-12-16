@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student Result | EduTrack</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background: #0b1120;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        h1 { color: #38bdf8; }
+
+        .card {
+            background: #172033;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #0b1120;
+            color: white;
+            border: 1px solid #334155;
+            border-radius: 6px;
+        }
+
+        button, a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Student Result</h1>
+
+    <div class="card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Select Student</label>
+            <select name="student" required>
+                <option value="">Choose Student</option>
+                {% for student in students %}
+                <option value="{{ student.id }}">
+                    {{ student.student_id }} - {{ student.first_name }} {{ student.last_name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Select Examination</label>
+            <select name="examination" required>
+                <option value="">Choose Examination</option>
+                {% for exam in examinations %}
+                <option value="{{ exam.id }}">{{ exam.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Subject</label>
+            <input type="text" name="subject" placeholder="Enter subject" required>
+
+            <label>Total Marks</label>
+            <input type="number" name="total_marks" min="1" placeholder="100" required>
+
+            <label>Obtained Marks</label>
+            <input type="number" name="obtained_marks" min="0" placeholder="85" required>
+
+            <button type="submit">Save Result</button>
+
+            <a href="{% url 'result_list' %}">Back</a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

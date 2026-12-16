@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Teacher | EduTrack</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #334155;
+            border-radius: 7px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        button, .back {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .back {
+            background: #334155;
+            color: white;
+            margin-left: 10px;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Add New Teacher</h1>
+    <p>Enter the teacher's information below.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div>
+                <label>Teacher ID</label>
+                <input type="text" name="teacher_id" required>
+            </div>
+
+            <div>
+                <label>First Name</label>
+                <input type="text" name="first_name" required>
+            </div>
+
+            <div>
+                <label>Last Name</label>
+                <input type="text" name="last_name" required>
+            </div>
+
+            <div>
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div>
+                <label>Phone</label>
+                <input type="text" name="phone" required>
+            </div>
+
+            <div>
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Subject</label>
+                <input type="text" name="subject" required>
+            </div>
+
+            <div>
+                <label>Qualification</label>
+                <input type="text" name="qualification" required>
+            </div>
+
+            <div>
+                <label>Experience (Years)</label>
+                <input type="number" name="experience" min="0" value="0" required>
+            </div>
+
+            <div>
+                <label>Joining Date</label>
+                <input type="date" name="joining_date" required>
+            </div>
+
+            <div>
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="full">
+                <label>Address</label>
+                <textarea name="address" required></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit">Save Teacher</button>
+
+        <a href="{% url 'teacher_list' %}" class="back">
+            Back
+        </a>
+
+    </form>
+
+</div>
+</body>
+</html>

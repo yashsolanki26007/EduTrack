@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Parent | EduTrack</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background: #0b1120;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        h1 { color: #38bdf8; }
+
+        .card {
+            background: #172033;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0b1120;
+            color: white;
+            border: 1px solid #334155;
+            border-radius: 6px;
+        }
+
+        textarea {
+            min-height: 90px;
+        }
+
+        button, a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Parent Details</h1>
+
+    <div class="card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Select Student</label>
+            <select name="student" required>
+                {% for student in students %}
+                <option value="{{ student.id }}"
+                    {% if student.id == parent.student_id %}selected{% endif %}>
+                    {{ student.student_id }} - {{ student.first_name }} {{ student.last_name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Parent Name</label>
+            <input type="text" name="name"
+                   value="{{ parent.name }}" required>
+
+            <label>Relationship</label>
+            <select name="relationship" required>
+                <option value="Father" {% if parent.relationship == 'Father' %}selected{% endif %}>Father</option>
+                <option value="Mother" {% if parent.relationship == 'Mother' %}selected{% endif %}>Mother</option>
+                <option value="Guardian" {% if parent.relationship == 'Guardian' %}selected{% endif %}>Guardian</option>
+            </select>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   value="{{ parent.email }}">
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone"
+                   value="{{ parent.phone }}" required>
+
+            <label>Address</label>
+            <textarea name="address">{{ parent.address }}</textarea>
+
+            <button type="submit">Update Parent</button>
+
+            <a href="{% url 'parent_list' %}">Back</a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

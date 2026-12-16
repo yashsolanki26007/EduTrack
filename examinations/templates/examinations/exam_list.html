@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examinations | EduTrack</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+        }
+        .container { max-width: 1100px; margin: auto; }
+        h1 { color: #38bdf8; }
+        .card {
+            background: #172033;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+        th { color: #38bdf8; }
+        .btn {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+        .btn:hover { background: #0369a1; }
+        .empty { color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Examination Management</h1>
+    <p>Manage examinations and academic schedules.</p>
+
+    <a href="{% url 'add_exam' %}" class="btn">+ Add Examination</a>
+    <a href="{% url 'result_list' %}" class="btn">View Results</a>
+
+    <div class="card">
+        <h2>All Examinations</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Exam Name</th>
+                    <th>Exam Type</th>
+                    <th>Academic Year</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for exam in examinations %}
+                <tr>
+                    <td>{{ exam.name }}</td>
+                    <td>{{ exam.exam_type }}</td>
+                    <td>{{ exam.academic_year }}</td>
+                    <td>{{ exam.start_date }}</td>
+                    <td>{{ exam.end_date }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No examinations added yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fees Management | EduTrack</title>
+
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        body {
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+        }
+
+        .container { max-width: 1200px; margin: auto; }
+
+        .subtitle { color: #94a3b8; margin-bottom: 25px; }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .card p { color: #94a3b8; }
+
+        .card h2 { color: #38bdf8; }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input, select, button, .btn {
+            padding: 12px;
+            border-radius: 7px;
+            border: 1px solid #334155;
+        }
+
+        input, select {
+            background: #1e293b;
+            color: white;
+        }
+
+        button, .btn {
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .table-box {
+            overflow-x: auto;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 850px; }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th { color: #38bdf8; }
+
+        .edit { color: #38bdf8; text-decoration: none; }
+
+        .delete {
+            background: #ef4444;
+            color: white;
+            padding: 7px 10px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        @media(max-width: 600px) { body { padding: 15px; } }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Fees Management</h1>
+    <p class="subtitle">Manage student fees and payment records.</p>
+
+    <div class="cards">
+        <div class="card">
+            <p>Total Fees</p>
+            <h2>₹{{ total_fees|floatformat:2 }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Paid</p>
+            <h2>₹{{ total_paid|floatformat:2 }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Pending</p>
+            <h2>₹{{ total_pending|floatformat:2 }}</h2>
+        </div>
+    </div>
+
+    <div class="topbar">
+        <form method="GET">
+            <input type="text" name="search" placeholder="Search student..." value="{{ request.GET.search }}">
+
+            <select name="status">
+                <option value="">All Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Partial">Partial</option>
+            </select>
+
+            <button type="submit">Search</button>
+        </form>
+
+        <a href="{% url 'add_fee' %}" class="btn">+ Add Fee</a>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Total Amount</th>
+                    <th>Paid Amount</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Payment Method</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for fee in fees %}
+                <tr>
+                    <td>{{ fee.student.first_name }} {{ fee.student.last_name }}</td>
+                    <td>₹{{ fee.total_amount }}</td>
+                    <td>₹{{ fee.paid_amount }}</td>
+                    <td>{{ fee.due_date|date:"d M Y" }}</td>
+                    <td>{{ fee.status }}</td>
+                    <td>{{ fee.payment_method|default:"-" }}</td>
+                    <td>
+                        <a class="edit" href="{% url 'edit_fee' fee.id %}">Edit</a>
+
+                        <form method="POST" action="{% url 'delete_fee' fee.id %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button class="delete" type="submit" onclick="return confirm('Delete this fee record?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">No fee records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

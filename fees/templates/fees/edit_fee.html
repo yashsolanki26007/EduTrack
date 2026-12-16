@@ -1,0 +1,159 @@
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Edit Fee | EduTrack\</title>
+
+```
+<style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body {
+        background: #0f172a;
+        color: white;
+        padding: 30px;
+    }
+
+    .container {
+        max-width: 750px;
+        margin: auto;
+        background: #1e293b;
+        padding: 30px;
+        border-radius: 15px;
+    }
+
+    .subtitle { color: #94a3b8; margin-bottom: 25px; }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 8px; }
+
+    .full { grid-column: 1 / -1; }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 7px;
+        border: 1px solid #334155;
+        background: #0f172a;
+        color: white;
+    }
+
+    textarea { min-height: 90px; }
+
+    button, .btn {
+        display: inline-block;
+        margin-top: 22px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 7px;
+        background: #38bdf8;
+        color: #0f172a;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .back { background: #334155; color: white; margin-left: 8px; }
+
+    @media(max-width: 600px) {
+        body { padding: 15px; }
+        .container { padding: 20px; }
+        .form-grid { grid-template-columns: 1fr; }
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+\<div class="container">
+
+```
+<h1>Edit Fee Record</h1>
+<p class="subtitle">Update student payment information.</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="form-grid">
+
+        <div class="field full">
+            <label>Student</label>
+            <select name="student" required>
+                {% for student in students %}
+                <option value="{{ student.id }}"
+                    {% if fee.student_id == student.id %}selected{% endif %}>
+                    {{ student.student_id }} - {{ student.first_name }} {{ student.last_name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Total Amount (₹)</label>
+            <input type="number" name="total_amount" step="0.01" min="0.01"
+                   value="{{ fee.total_amount }}" required>
+        </div>
+
+        <div class="field">
+            <label>Paid Amount (₹)</label>
+            <input type="number" name="paid_amount" step="0.01" min="0"
+                   value="{{ fee.paid_amount }}" required>
+        </div>
+
+        <div class="field">
+            <label>Due Date</label>
+            <input type="date" name="due_date"
+                   value="{{ fee.due_date|date:'Y-m-d' }}" required>
+        </div>
+
+        <div class="field">
+            <label>Payment Date</label>
+            <input type="date" name="payment_date"
+                   value="{{ fee.payment_date|date:'Y-m-d' }}">
+        </div>
+
+        <div class="field">
+            <label>Status</label>
+            <select name="status" required>
+                <option value="Pending" {% if fee.status == "Pending" %}selected{% endif %}>Pending</option>
+                <option value="Partial" {% if fee.status == "Partial" %}selected{% endif %}>Partial</option>
+                <option value="Paid" {% if fee.status == "Paid" %}selected{% endif %}>Paid</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Payment Method</label>
+            <select name="payment_method">
+                <option value="">Select Method</option>
+                <option value="Cash" {% if fee.payment_method == "Cash" %}selected{% endif %}>Cash</option>
+                <option value="UPI" {% if fee.payment_method == "UPI" %}selected{% endif %}>UPI</option>
+                <option value="Bank Transfer" {% if fee.payment_method == "Bank Transfer" %}selected{% endif %}>Bank Transfer</option>
+                <option value="Card" {% if fee.payment_method == "Card" %}selected{% endif %}>Card</option>
+            </select>
+        </div>
+
+        <div class="field full">
+            <label>Transaction ID</label>
+            <input type="text" name="transaction_id" value="{{ fee.transaction_id }}">
+        </div>
+
+        <div class="field full">
+            <label>Remarks</label>
+            <textarea name="remarks">{{ fee.remarks }}</textarea>
+        </div>
+
+    </div>
+
+    <button type="submit">Update Fee</button>
+    <a href="{% url 'fee_list' %}" class="btn back">Cancel</a>
+
+</form>
+```
+
+\</div>
+\</body>
+\</html>

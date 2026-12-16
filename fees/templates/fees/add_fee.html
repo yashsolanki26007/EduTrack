@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Fee | EduTrack</title>
+
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        body {
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 { margin-top: 0; }
+
+        .subtitle { color: #94a3b8; margin-bottom: 25px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field { display: flex; flex-direction: column; gap: 8px; }
+
+        .full { grid-column: 1 / -1; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 7px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+        }
+
+        textarea { min-height: 90px; resize: vertical; }
+
+        button, .btn {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .back { background: #334155; color: white; margin-left: 8px; }
+
+        @media(max-width: 600px) {
+            body { padding: 15px; }
+            .container { padding: 20px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Add Student Fee</h1>
+    <p class="subtitle">Enter the student's fee and payment details.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="field full">
+                <label>Select Student</label>
+                <select name="student" required>
+                    <option value="">Choose Student</option>
+                    {% for student in students %}
+                    <option value="{{ student.id }}">
+                        {{ student.student_id }} - {{ student.first_name }} {{ student.last_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Total Amount (₹)</label>
+                <input type="number" name="total_amount" min="0.01" step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label>Paid Amount (₹)</label>
+                <input type="number" name="paid_amount" min="0" step="0.01" value="0" required>
+            </div>
+
+            <div class="field">
+                <label>Due Date</label>
+                <input type="date" name="due_date" required>
+            </div>
+
+            <div class="field">
+                <label>Payment Date</label>
+                <input type="date" name="payment_date">
+            </div>
+
+            <div class="field">
+                <label>Payment Status</label>
+                <select name="status" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Partial">Partial</option>
+                    <option value="Paid">Paid</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Payment Method</label>
+                <select name="payment_method">
+                    <option value="">Select Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Card">Card</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label>Transaction ID</label>
+                <input type="text" name="transaction_id">
+            </div>
+
+            <div class="field full">
+                <label>Remarks</label>
+                <textarea name="remarks"></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit">Save Fee Record</button>
+        <a href="{% url 'fee_list' %}" class="btn back">Cancel</a>
+
+    </form>
+
+</div>
+</body>
+</html>

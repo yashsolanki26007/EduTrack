@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Records | EduTrack</title>
+
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        body {
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        h1 { margin-bottom: 10px; }
+
+        .subtitle { color: #94a3b8; margin-bottom: 25px; }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input, button, .btn {
+            padding: 12px;
+            border-radius: 7px;
+            border: none;
+        }
+
+        input {
+            background: #1e293b;
+            color: white;
+            border: 1px solid #334155;
+        }
+
+        button, .btn {
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .table-box {
+            overflow-x: auto;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th { color: #38bdf8; }
+
+        .empty { text-align: center; color: #94a3b8; padding: 25px; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Attendance Records</h1>
+    <p class="subtitle">View daily student attendance.</p>
+
+    <div class="topbar">
+        <form method="GET">
+            <input type="date" name="date" value="{{ selected_date }}">
+            <button type="submit">Search Date</button>
+        </form>
+
+        <a href="{% url 'mark_attendance' %}" class="btn">
+            + Mark Attendance
+        </a>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.student.student_id }}</td>
+                    <td>{{ record.student.first_name }} {{ record.student.last_name }}</td>
+                    <td>{{ record.date|date:"d M Y" }}</td>
+                    <td>{{ record.status }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="empty">
+                        No attendance records found for this date.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

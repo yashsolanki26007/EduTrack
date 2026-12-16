@@ -1,0 +1,347 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack | Student Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b1120;
+            color: #f8fafc;
+            font-family: Arial, sans-serif;
+            padding: 25px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1, h2 {
+            color: #38bdf8;
+        }
+
+        .welcome {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .logout {
+            background: #dc2626;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .profile {
+            background: linear-gradient(120deg, #172554, #111827);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #263247;
+            margin-bottom: 25px;
+        }
+
+        .profile p {
+            margin-top: 12px;
+            color: #cbd5e1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #263247;
+            padding: 22px;
+            border-radius: 14px;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .number {
+            font-size: 27px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .section {
+            background: #111827;
+            border: 1px solid #263247;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #263247;
+        }
+
+        th {
+            color: #38bdf8;
+        }
+
+        td {
+            color: #cbd5e1;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #1e3a5f;
+            color: #7dd3fc;
+        }
+
+        .notification {
+            padding: 15px;
+            border-bottom: 1px solid #263247;
+        }
+
+        .notification p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .muted {
+            color: #94a3b8;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            header {
+                align-items: flex-start;
+            }
+
+            .number {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>EduTrack Student Portal</h1>
+        <p class="welcome">Welcome back, {{ student.first_name }}!</p>
+    </div>
+
+    <a class="logout" href="/accounts/logout/">Logout</a>
+</header>
+
+<div class="profile">
+    <h2>My Profile</h2>
+
+    <p><strong>Name:</strong> {{ student.first_name }} {{ student.last_name }}</p>
+    <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Course:</strong> {{ student.course }}</p>
+    <p><strong>Semester:</strong> {{ student.semester }}</p>
+    <p><strong>Status:</strong> {{ student.status }}</p>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>Total Attendance</h3>
+        <div class="number">{{ total_attendance }}</div>
+    </div>
+
+    <div class="card">
+        <h3>Present Days</h3>
+        <div class="number">{{ present_count }}</div>
+    </div>
+
+    <div class="card">
+        <h3>Attendance Percentage</h3>
+        <div class="number">{{ attendance_percentage }}%</div>
+    </div>
+
+    <div class="card">
+        <h3>Total Fees</h3>
+        <div class="number">₹{{ total_fees }}</div>
+    </div>
+
+    <div class="card">
+        <h3>Fees Paid</h3>
+        <div class="number">₹{{ paid_fees }}</div>
+    </div>
+
+    <div class="card">
+        <h3>Pending Fees</h3>
+        <div class="number">₹{{ pending_fees }}</div>
+    </div>
+
+</div>
+
+<div class="section">
+    <h2>My Recent Attendance</h2>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Remarks</th>
+        </tr>
+
+        {% for record in attendance_records %}
+        <tr>
+            <td>{{ record.date }}</td>
+            <td><span class="badge">{{ record.status }}</span></td>
+            <td>{{ record.remarks|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No attendance records available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="section">
+    <h2>My Examination Results</h2>
+
+    <table>
+        <tr>
+            <th>Examination</th>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Percentage</th>
+        </tr>
+
+        {% for result in results %}
+        <tr>
+            <td>{{ result.examination.name }}</td>
+            <td>{{ result.subject }}</td>
+            <td>{{ result.obtained_marks }}/{{ result.total_marks }}</td>
+            <td>{{ result.percentage }}%</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No examination results available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="section">
+    <h2>My Fee Records</h2>
+
+    <table>
+        <tr>
+            <th>Total Amount</th>
+            <th>Paid Amount</th>
+            <th>Due Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for fee in fees %}
+        <tr>
+            <td>₹{{ fee.total_amount }}</td>
+            <td>₹{{ fee.paid_amount }}</td>
+            <td>{{ fee.due_date }}</td>
+            <td><span class="badge">{{ fee.status }}</span></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No fee records available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="section">
+    <h2>My Notifications</h2>
+
+    {% for notification in notifications %}
+    <div class="notification">
+        <strong>{{ notification.title }}</strong>
+        <p>{{ notification.message }}</p>
+        <p>{{ notification.created_at|date:"d M Y, h:i A" }}</p>
+    </div>
+    {% empty %}
+    <p class="muted">You have no notifications.</p>
+    {% endfor %}
+</div>
+
+<div class="section">
+    <h2>My Student Portal</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Attendance</h3>
+            <p>Check your daily attendance records.</p>
+            <br><a href="/accounts/my-attendance/">View Attendance →</a>
+        </div>
+
+        <div class="card">
+            <h3>Examination Results</h3>
+            <p>Check your examination marks and percentages.</p>
+            <br><a href="/accounts/my-results/">View Results →</a>
+        </div>
+
+        <div class="card">
+            <h3>Fee Details</h3>
+            <p>Check your paid and pending fees.</p>
+            <br><a href="/accounts/my-fees/">View Fees →</a>
+        </div>
+
+        <div class="card">
+            <h3>Notifications</h3>
+            <p>Read your personal notifications.</p>
+            <br><a href="/accounts/my-notifications/">View Notifications →</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    EduTrack Smart Student Management System
+</footer>
+
+</body>
+</html>
+

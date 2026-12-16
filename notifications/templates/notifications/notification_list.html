@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | EduTrack</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background: #0b1120;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 { color: #38bdf8; }
+
+        .card {
+            background: #172033;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .read {
+            background: #16a34a;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        input {
+            padding: 11px;
+            background: #0b1120;
+            color: white;
+            border: 1px solid #334155;
+            border-radius: 6px;
+        }
+
+        .notification {
+            padding: 18px;
+            margin-top: 15px;
+            background: #0b1120;
+            border: 1px solid #334155;
+            border-radius: 9px;
+        }
+
+        .notification h3 {
+            color: #38bdf8;
+            margin-top: 0;
+        }
+
+        .unread {
+            border-left: 5px solid #f59e0b;
+        }
+
+        .meta {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .empty {
+            color: #94a3b8;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Notification Center 🔔</h1>
+    <p>Manage student notifications and announcements.</p>
+
+    <a href="{% url 'add_notification' %}" class="btn">
+        + Add Notification
+    </a>
+
+    <div class="card">
+
+        <h2>All Notifications</h2>
+
+        <form method="GET">
+            <input type="text"
+                   name="search"
+                   placeholder="Search notifications..."
+                   value="{{ request.GET.search|default:'' }}">
+
+            <button type="submit" class="btn">Search</button>
+        </form>
+
+        {% for notification in notifications %}
+
+        <div class="notification {% if not notification.is_read %}unread{% endif %}">
+
+            <h3>{{ notification.title }}</h3>
+
+            <p>{{ notification.message }}</p>
+
+            <div class="meta">
+                Student: {{ notification.student.first_name }}
+                {{ notification.student.last_name }}
+                |
+                Type: {{ notification.notification_type }}
+                |
+                Date: {{ notification.created_at|date:"d M Y, h:i A" }}
+                |
+                Status:
+                {% if notification.is_read %}
+                    Read
+                {% else %}
+                    Unread
+                {% endif %}
+            </div>
+
+            <div class="actions">
+
+                {% if not notification.is_read %}
+                <form method="POST"
+                      action="{% url 'mark_as_read' notification.id %}">
+                    {% csrf_token %}
+                    <button class="btn read" type="submit">
+                        Mark as Read
+                    </button>
+                </form>
+                {% endif %}
+
+                <form method="POST"
+                      action="{% url 'delete_notification' notification.id %}">
+                    {% csrf_token %}
+                    <button class="btn delete" type="submit"
+                            onclick="return confirm('Delete notification?')">
+                        Delete
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="empty">No notifications available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

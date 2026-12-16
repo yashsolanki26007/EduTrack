@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Teacher | EduTrack</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #334155;
+            border-radius: 7px;
+        }
+
+        textarea {
+            min-height: 80px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        button, .back {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .back {
+            background: #334155;
+            color: white;
+            margin-left: 10px;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Edit Teacher</h1>
+    <p>Update the teacher's information.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div>
+                <label>Teacher ID</label>
+                <input type="text" name="teacher_id" value="{{ teacher.teacher_id }}" required>
+            </div>
+
+            <div>
+                <label>First Name</label>
+                <input type="text" name="first_name" value="{{ teacher.first_name }}" required>
+            </div>
+
+            <div>
+                <label>Last Name</label>
+                <input type="text" name="last_name" value="{{ teacher.last_name }}" required>
+            </div>
+
+            <div>
+                <label>Email</label>
+                <input type="email" name="email" value="{{ teacher.email }}" required>
+            </div>
+
+            <div>
+                <label>Phone</label>
+                <input type="text" name="phone" value="{{ teacher.phone }}" required>
+            </div>
+
+            <div>
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="Male" {% if teacher.gender == "Male" %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if teacher.gender == "Female" %}selected{% endif %}>Female</option>
+                    <option value="Other" {% if teacher.gender == "Other" %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Subject</label>
+                <input type="text" name="subject" value="{{ teacher.subject }}" required>
+            </div>
+
+            <div>
+                <label>Qualification</label>
+                <input type="text" name="qualification" value="{{ teacher.qualification }}" required>
+            </div>
+
+            <div>
+                <label>Experience (Years)</label>
+                <input type="number" name="experience" value="{{ teacher.experience }}" min="0" required>
+            </div>
+
+            <div>
+                <label>Joining Date</label>
+                <input type="date" name="joining_date" value="{{ teacher.joining_date|date:'Y-m-d' }}" required>
+            </div>
+
+            <div>
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="Active" {% if teacher.status == "Active" %}selected{% endif %}>Active</option>
+                    <option value="Inactive" {% if teacher.status == "Inactive" %}selected{% endif %}>Inactive</option>
+                </select>
+            </div>
+
+            <div class="full">
+                <label>Address</label>
+                <textarea name="address" required>{{ teacher.address }}</textarea>
+            </div>
+
+        </div>
+
+        <button type="submit">Update Teacher</button>
+
+        <a href="{% url 'teacher_list' %}" class="back">Cancel</a>
+
+    </form>
+
+</div>
+</body>
+</html>
